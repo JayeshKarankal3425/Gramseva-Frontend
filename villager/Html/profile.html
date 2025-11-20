@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | GramSeva Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-light: #10b981;
+            --primary-dark: #047857;
+            --secondary: #6b7280;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --danger: #dc2626;
+            --info: #2563eb;
+            --light: #f8fafc;
+            --dark: #1f2937;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        /* ✅ HEADER SECTION - Same as Dashboard */
+        .header-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ✅ CONTENT CONTAINER */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ✅ NAVIGATION CARDS */
+        .nav-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .nav-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--hover-shadow);
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .nav-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .nav-card h5 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .nav-card p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* ✅ PROFILE HEADER */
+        .profile-header {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid #dcfce7;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-icon {
+            font-size: 60px;
+            color: var(--primary);
+        }
+
+        .profile-name-display {
+            font-weight: 700;
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .profile-role {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ✅ PROFILE DETAILS CARD */
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1.5rem 2rem;
+            border-bottom: none;
+        }
+
+        .card-header-custom h3 {
+            margin: 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-body-custom {
+            padding: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-control:read-only {
+            background-color: #f8fafc;
+            color: var(--secondary);
+        }
+
+        .form-control.editable {
+            background-color: white;
+            color: var(--dark);
+            border-color: var(--primary-light);
+        }
+
+        .info-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-icon {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-right: 0.5rem;
+        }
+
+        /* ✅ ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: flex-end;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+            color: white;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, var(--success), #22c55e);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(34, 197, 94, 0.3);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-cancel:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+            color: var(--dark);
+        }
+
+        .btn-secondary-custom {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary-custom:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+            color: var(--dark);
+        }
+
+        /* ✅ FOOTER */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* ✅ STATS CARDS */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: var(--secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* ✅ TOAST NOTIFICATIONS */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1060;
+        }
+
+        /* ✅ RESPONSIVE */
+        @media (max-width: 768px) {
+            .profile-header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .profile-icon {
+                font-size: 50px;
+            }
+            
+            .card-body-custom {
+                padding: 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .stats-container, .nav-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ✅ ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* ✅ VALIDATION STYLES */
+        .is-invalid {
+            border-color: var(--danger) !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+        }
+
+        .invalid-feedback {
+            display: none;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875rem;
+            color: var(--danger);
+        }
+
+        .is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+
+        /* ✅ BACK BUTTON */
+        .back-btn {
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-bottom: 1rem;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ HEADER SECTION - Same as Dashboard -->
+<div class="header-section">
+    <div class="content-container">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="fw-bold mb-1">
+                    <i class="fa-solid fa-user me-2"></i> My Profile
+                </h2>
+                <p class="mb-0 opacity-90">Manage your personal information and settings</p>
+            </div>
+            <div class="text-end">
+                <div class="badge bg-light text-primary fs-6 p-2">
+                    <i class="fa-solid fa-user me-1"></i> User Portal
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content-container mb-5">
+    <!-- Back Button -->
+    <a href="villager-dashboard.html" class="btn btn-secondary back-btn">
+        <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+    </a>
+
+    <!-- Navigation Cards -->
+    <div class="nav-cards fade-in">
+        <a href="my-complaints.html" class="nav-card">
+            <i class="fa-solid fa-file-lines"></i>
+            <h5>My Complaints</h5>
+            <p>View and track your submitted complaints</p>
+        </a>
+        <a href="user-all-announcements.html" class="nav-card">
+            <i class="fa-solid fa-bullhorn"></i>
+            <h5>Announcements</h5>
+            <p>Check latest village announcements</p>
+        </a>
+        <a href="#" class="nav-card">
+            <i class="fa-solid fa-handshake"></i>
+            <h5>Village Services</h5>
+            <p>Access various village services</p>
+        </a>
+        <a href="#" class="nav-card">
+            <i class="fa-solid fa-folder-open"></i>
+            <h5>My Documents</h5>
+            <p>Access your important documents</p>
+        </a>
+    </div>
+
+    <!-- Profile Header -->
+    <div class="profile-header fade-in">
+        <div class="profile-avatar">
+            <i class="fa-solid fa-circle-user profile-icon"></i>
+        </div>
+        <h1 class="profile-name-display" id="profileFullName">User Name</h1>
+        <div class="profile-role" id="profileRole">ROLE_USER</div>
+        <p class="text-muted">Welcome to your profile dashboard</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-container fade-in">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div class="stat-value" id="complaintsCount">0</div>
+            <div class="stat-label">Complaints Filed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <div class="stat-value" id="announcementsCount">0</div>
+            <div class="stat-label">Announcements</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div class="stat-value" id="resolvedCount">0</div>
+            <div class="stat-label">Issues Resolved</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="stat-value" id="memberSince">2024</div>
+            <div class="stat-label">Member Since</div>
+        </div>
+    </div>
+
+    <!-- Profile Details Card -->
+    <div class="profile-card fade-in">
+        <div class="card-header-custom">
+            <h3><i class="fa-solid fa-user"></i> Profile Information</h3>
+        </div>
+        
+        <div class="card-body-custom">
+            <form id="profileForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-group">
+                            <label class="form-label"><i class="fa-solid fa-signature info-icon"></i>First Name *</label>
+                            <input id="firstName" type="text" class="form-control" readonly required>
+                            <div class="invalid-feedback">Please enter your first name</div>
+                        </div>
+
+                        <div class="info-group">
+                            <label class="form-label"><i class="fa-solid fa-envelope info-icon"></i>Email *</label>
+                            <input id="email" type="email" class="form-control" readonly required>
+                            <div class="invalid-feedback">Please enter a valid email address</div>
+                        </div>
+
+                        <div class="info-group">
+                            <label class="form-label"><i class="fa-solid fa-location-dot info-icon"></i>Village Ward No. *</label>
+                            <input id="villageWardNo" type="number" class="form-control" readonly required min="1" max="999">
+                            <div class="invalid-feedback">Please enter a valid ward number (1-999)</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="info-group">
+                            <label class="form-label"><i class="fa-solid fa-user info-icon"></i>Last Name *</label>
+                            <input id="lastName" type="text" class="form-control" readonly required>
+                            <div class="invalid-feedback">Please enter your last name</div>
+                        </div>
+
+                        <div class="info-group">
+                            <label class="form-label"><i class="fa-solid fa-mobile-screen info-icon"></i>Mobile Number *</label>
+                            <input id="mobileNo" type="text" class="form-control" readonly required pattern="[0-9]{10}" maxlength="10">
+                            <div class="invalid-feedback">Please enter a valid 10-digit mobile number</div>
+                        </div>
+
+                        <div class="info-group">
+                            <label class="form-label"><i class="fa-solid fa-user-tag info-icon"></i>Role</label>
+                            <input id="role" type="text" class="form-control" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-cancel" id="cancelEditBtn" style="display: none;">
+                        <i class="fa-solid fa-times me-1"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-save" id="saveProfileBtn" style="display: none;">
+                        <i class="fa-solid fa-floppy-disk me-1"></i> Save Changes
+                    </button>
+                    <button type="button" class="btn btn-edit" id="editProfileBtn">
+                        <i class="fa-solid fa-pen-to-square me-1"></i> Edit Profile
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ FOOTER -->
+<footer>
+    © 2025 GramSeva Portal — Empowering Villages Digitally
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container"></div>
+
+<script>
+    /* ✅ Helper: Extract cookie value */
+    function getCookie(name) {
+        let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+        return match ? match[2] : null;
+    }
+
+    let originalUserData = {};
+    let isEditing = false;
+
+    /* ✅ Fetch logged-in user data */
+    async function loadUserProfile() {
+        const token = getCookie("jwt_villager");
+
+        if (!token) {
+            alert("Not logged in!");
+            window.location.href = "/login.html";
+            return;
+        }
+
+        try {
+            const res = await fetch("http://localhost:8080/api/villager/getUser", {
+                headers: { "Authorization": "Bearer " + token }
+            });
+
+            if (!res.ok) throw new Error("Failed to load profile");
+
+            const user = await res.json();
+            originalUserData = {...user};
+
+            // ✅ Update Profile Card
+            document.getElementById("profileFullName").textContent =
+                user.firstName + " " + user.lastName;
+
+            document.getElementById("profileRole").textContent = user.role;
+
+            // ✅ Update Form Inputs
+            document.getElementById("firstName").value = user.firstName;
+            document.getElementById("lastName").value = user.lastName;
+            document.getElementById("email").value = user.email;
+            document.getElementById("mobileNo").value = user.mobileNo;
+            document.getElementById("villageWardNo").value = user.villageWardNo;
+            document.getElementById("role").value = user.role;
+
+            // ✅ Update Stats (mock data - in real app, fetch from API)
+            updateUserStats(user);
+
+        } catch (err) {
+            console.error(err);
+            showToast('Error loading profile', 'danger');
+        }
+    }
+
+    /* ✅ Update User Stats */
+    function updateUserStats(user) {
+        // Mock data - in real app, fetch these from respective APIs
+        document.getElementById("complaintsCount").textContent = Math.floor(Math.random() * 20) + 1;
+        document.getElementById("announcementsCount").textContent = Math.floor(Math.random() * 50) + 10;
+        document.getElementById("resolvedCount").textContent = Math.floor(Math.random() * 15) + 1;
+        
+        // Extract year from createdAt or use current year
+        if (user.createdAt) {
+            const year = new Date(user.createdAt).getFullYear();
+            document.getElementById("memberSince").textContent = year;
+        } else {
+            document.getElementById("memberSince").textContent = new Date().getFullYear();
+        }
+    }
+
+    /* ✅ Enable Edit Mode */
+    function enableEditMode() {
+        isEditing = true;
+        
+        // Make fields editable
+        const editableFields = ['firstName', 'lastName', 'email', 'mobileNo', 'villageWardNo'];
+        editableFields.forEach(field => {
+            const element = document.getElementById(field);
+            element.readOnly = false;
+            element.classList.add('editable');
+        });
+
+        // Show/hide buttons
+        document.getElementById('editProfileBtn').style.display = 'none';
+        document.getElementById('saveProfileBtn').style.display = 'flex';
+        document.getElementById('cancelEditBtn').style.display = 'flex';
+
+        showToast('You can now edit your profile information', 'info');
+    }
+
+    /* ✅ Disable Edit Mode */
+    function disableEditMode() {
+        isEditing = false;
+        
+        // Make fields read-only again
+        const editableFields = ['firstName', 'lastName', 'email', 'mobileNo', 'villageWardNo'];
+        editableFields.forEach(field => {
+            const element = document.getElementById(field);
+            element.readOnly = true;
+            element.classList.remove('editable');
+            element.classList.remove('is-invalid');
+            
+            // Reset to original values
+            if (originalUserData[field]) {
+                element.value = originalUserData[field];
+            }
+        });
+
+        // Show/hide buttons
+        document.getElementById('editProfileBtn').style.display = 'flex';
+        document.getElementById('saveProfileBtn').style.display = 'none';
+        document.getElementById('cancelEditBtn').style.display = 'none';
+
+        // Clear validation
+        clearValidation();
+    }
+
+    /* ✅ Validate Form */
+    function validateForm() {
+        let isValid = true;
+        clearValidation();
+
+        // First Name validation
+        const firstName = document.getElementById('firstName');
+        if (!firstName.value.trim()) {
+            firstName.classList.add('is-invalid');
+            isValid = false;
+        }
+
+        // Last Name validation
+        const lastName = document.getElementById('lastName');
+        if (!lastName.value.trim()) {
+            lastName.classList.add('is-invalid');
+            isValid = false;
+        }
+
+        // Email validation
+        const email = document.getElementById('email');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email.value.trim() || !emailRegex.test(email.value)) {
+            email.classList.add('is-invalid');
+            isValid = false;
+        }
+
+        // Mobile validation
+        const mobileNo = document.getElementById('mobileNo');
+        const mobileRegex = /^[0-9]{10}$/;
+        if (!mobileNo.value.trim() || !mobileRegex.test(mobileNo.value)) {
+            mobileNo.classList.add('is-invalid');
+            isValid = false;
+        }
+
+        // Village Ward validation
+        const villageWardNo = document.getElementById('villageWardNo');
+        if (!villageWardNo.value || villageWardNo.value < 1 || villageWardNo.value > 999) {
+            villageWardNo.classList.add('is-invalid');
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    /* ✅ Clear Validation */
+    function clearValidation() {
+        const fields = ['firstName', 'lastName', 'email', 'mobileNo', 'villageWardNo'];
+        fields.forEach(field => {
+            document.getElementById(field).classList.remove('is-invalid');
+        });
+    }
+
+    /* ✅ Save Profile Data */
+    async function saveProfile() {
+        if (!validateForm()) {
+            showToast('Please fix the validation errors before saving', 'warning');
+            return;
+        }
+
+        const token = getCookie("jwt_villager");
+        if (!token) {
+            showToast('Session expired. Please login again.', 'danger');
+            return;
+        }
+
+        const updatedData = {
+            firstName: document.getElementById('firstName').value.trim(),
+            lastName: document.getElementById('lastName').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            mobileNo: document.getElementById('mobileNo').value.trim(),
+            villageWardNo: parseInt(document.getElementById('villageWardNo').value)
+        };
+
+        // Show loading state
+        const saveBtn = document.getElementById('saveProfileBtn');
+        const originalText = saveBtn.innerHTML;
+        saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Saving...';
+        saveBtn.disabled = true;
+
+        try {
+            const response = await fetch("http://localhost:8080/api/villager/update", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify(updatedData)
+            });
+
+            console.log('Response status:', response.status);
+            
+            // Check if response has content
+            const responseText = await response.text();
+            console.log('Response text:', responseText);
+
+            if (!response.ok) {
+                let errorMessage = response.statusText;
+                if (responseText) {
+                    try {
+                        const errorJson = JSON.parse(responseText);
+                        errorMessage = errorJson.message || errorJson.error || responseText;
+                    } catch {
+                        errorMessage = responseText || response.statusText;
+                    }
+                }
+                throw new Error(`HTTP ${response.status}: ${errorMessage}`);
+            }
+
+            // Handle empty or non-JSON responses
+            let result;
+            if (responseText && responseText.trim() !== '') {
+                try {
+                    result = JSON.parse(responseText);
+                } catch (parseError) {
+                    console.warn('Response is not JSON, treating as success');
+                    result = { success: true, message: 'Profile updated successfully' };
+                }
+            } else {
+                result = { success: true, message: 'Profile updated successfully' };
+            }
+
+            // Update the original data with new values
+            originalUserData = { ...originalUserData, ...updatedData };
+            
+            // Update displayed name
+            document.getElementById("profileFullName").textContent = 
+                updatedData.firstName + " " + updatedData.lastName;
+
+            showToast(result.message || 'Profile updated successfully!', 'success');
+            disableEditMode();
+
+        } catch (err) {
+            console.error('Update error:', err);
+            
+            let errorMessage = 'Error updating profile. ';
+            if (err.message.includes('Failed to fetch')) {
+                errorMessage = 'Network error - please check your connection.';
+            } else if (err.message.includes('401')) {
+                errorMessage = 'Session expired - please login again.';
+            } else if (err.message.includes('404')) {
+                errorMessage = 'Update endpoint not found.';
+            } else if (err.message.includes('409')) {
+                errorMessage = 'Email or mobile number already exists.';
+            } else {
+                errorMessage = err.message || 'Please try again.';
+            }
+            
+            showToast(errorMessage, 'danger');
+        } finally {
+            // Restore button state
+            saveBtn.innerHTML = originalText;
+            saveBtn.disabled = false;
+        }
+    }
+
+    /* ✅ Show Toast Notification */
+    function showToast(message, type) {
+        const toastContainer = document.querySelector('.toast-container');
+        const toastId = 'toast-' + Date.now();
+        
+        const toast = document.createElement('div');
+        toast.className = `toast align-items-center text-bg-${type} border-0`;
+        toast.id = toastId;
+        toast.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fa-solid ${
+                        type === 'success' ? 'fa-circle-check' : 
+                        type === 'danger' ? 'fa-circle-xmark' :
+                        type === 'warning' ? 'fa-triangle-exclamation' :
+                        'fa-circle-info'
+                    } me-2"></i>
+                    ${message}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        `;
+        
+        toastContainer.appendChild(toast);
+        const bsToast = new bootstrap.Toast(toast);
+        bsToast.show();
+        
+        // Remove from DOM after hide
+        toast.addEventListener('hidden.bs.toast', () => {
+            toast.remove();
+        });
+    }
+
+    // ✅ Event Listeners
+    document.addEventListener('DOMContentLoaded', function() {
+        loadUserProfile();
+
+        // Edit Profile Button
+        document.getElementById('editProfileBtn').addEventListener('click', enableEditMode);
+
+        // Cancel Edit Button
+        document.getElementById('cancelEditBtn').addEventListener('click', disableEditMode);
+
+        // Save Profile Button (form submission)
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveProfile();
+        });
+
+        // Real-time validation for mobile number
+        document.getElementById('mobileNo').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 10) {
+                this.value = this.value.slice(0, 10);
+            }
+        });
+
+        // Real-time email validation
+        document.getElementById('email').addEventListener('blur', function(e) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (this.value && !emailRegex.test(this.value)) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

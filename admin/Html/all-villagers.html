@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villager Management | GramSeva</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-light: #10b981;
+            --primary-dark: #047857;
+            --primary-ultralight: #d1fae5;
+            --secondary: #6b7280;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --danger: #dc2626;
+            --info: #2563eb;
+            --light: #f8fafc;
+            --dark: #1f2937;
+            --sidebar-width: 260px;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+            --sidebar-shadow: 4px 0 12px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f6f8fa;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* ✅ Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+            position: fixed;
+            padding-top: 1.5rem;
+            color: white;
+            box-shadow: var(--sidebar-shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 1rem;
+        }
+        
+        .sidebar-header h4 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            font-size: 1.5rem;
+        }
+        
+        .sidebar-header p {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            margin-bottom: 0;
+        }
+        
+        .sidebar a, .sidebar button {
+            color: #ecfdf5;
+            padding: 0.875rem 1.5rem;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            transition: all 0.2s ease;
+            border-radius: 0;
+            margin-bottom: 0.25rem;
+            position: relative;
+        }
+        
+        .sidebar a:hover, .sidebar button:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            text-decoration: none;
+            padding-left: 1.75rem;
+        }
+        
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-left: 4px solid white;
+            font-weight: 500;
+        }
+        
+        .sidebar a.active::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-right: 6px solid white;
+        }
+        
+        .sidebar i {
+            width: 24px;
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        /* ✅ Main Content */
+        .content {
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        /* ✅ Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .page-header h2 {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0;
+            font-size: 1.75rem;
+        }
+        
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .admin-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+        }
+
+        /* ✅ Table View */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-top: 1rem;
+            border: 1px solid #f1f5f9;
+        }
+        
+        .table-header {
+            padding: 1.5rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+        }
+        
+        .table-header h4 {
+            font-weight: 600;
+            margin-bottom: 0;
+            color: var(--dark);
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        table {
+            margin-bottom: 0;
+        }
+        
+        thead {
+            background: #f8fafc;
+        }
+        
+        thead th {
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+        }
+        
+        tbody td {
+            padding: 1rem 1.5rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .badge {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        
+        .action-btn {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.8rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #ef4444);
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        /* ✅ Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block !important;
+            }
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-right: 1rem;
+        }
+
+        /* ✅ Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* ✅ Loading Spinner */
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(5, 150, 105, 0.2);
+            border-left: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* ✅ Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--secondary);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        /* ✅ Custom Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border: none;
+            border-radius: 10px;
+            font-weight: 500;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(5, 150, 105, 0.3);
+        }
+        
+        .btn-outline-primary {
+            border-radius: 10px;
+            font-weight: 500;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.2s ease;
+        }
+        
+        /* ✅ Section Title */
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            font-size: 1.25rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 3px;
+        }
+        
+        /* ✅ Search and Filter */
+        .search-filter {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 1.5rem;
+            border: 1px solid #f1f5f9;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+            height: 100%;
+            text-align: center;
+        }
+        
+        .stats-card h3 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 2rem;
+        }
+        
+        .stats-card p {
+            color: var(--secondary);
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        /* ✅ Delete Confirmation Modal */
+        .modal-content {
+            border-radius: 16px;
+            border: none;
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-footer {
+            border-top: 1px solid #e5e7eb;
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h4>GramSeva</h4>
+        <p>Admin Panel</p>
+    </div>
+
+    <a href="/admin/dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="/admin/Html/get-all-complaints.html"><i class="fas fa-file-alt"></i> All Complaints</a>
+    <a href="/admin/Html/all-announcements.html"><i class="fas fa-bullhorn"></i> Announcements</a>
+    <a href="#" class="active"><i class="fas fa-users"></i> Villagers</a>
+    <a href="#"><i class="fas fa-chart-bar"></i> Analytics</a>
+    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+
+    <button class="mt-4 text-danger fw-bold" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+</div>
+
+<!-- ✅ Main Content -->
+<div class="content">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="d-flex align-items-center">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h2>Villager Management</h2>
+        </div>
+        
+        <div class="admin-info">
+            <div class="text-end">
+                <div class="fw-bold">Admin User</div>
+                <small class="text-muted">Administrator</small>
+            </div>
+            <div class="admin-avatar">A</div>
+        </div>
+    </div>
+
+    <!-- ✅ Stats Overview -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stats-card">
+                <h3 id="totalVillagers">0</h3>
+                <p>Total Villagers</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <h3 id="activeVillagers">0</h3>
+                <p>Active Users</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <h3 id="maleCount">0</h3>
+                <p>Male Villagers</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <h3 id="femaleCount">0</h3>
+                <p>Female Villagers</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ Search and Filter -->
+    <div class="search-filter">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0">
+                        <i class="fas fa-search text-muted"></i>
+                    </span>
+                    <input type="text" id="searchInput" class="form-control border-start-0" placeholder="Search villagers by name, ID, or contact...">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select id="genderFilter" class="form-select">
+                    <option value="">All Genders</option>
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                    <option value="OTHER">Other</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select id="statusFilter" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="ACTIVE">Active</option>
+                    <option value="INACTIVE">Inactive</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ Table Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="section-title mb-0">All Villagers</h4>
+        <div class="table-actions">
+            <button class="btn btn-outline-primary btn-sm" onclick="refreshData()">
+                <i class="fas fa-sync-alt me-1"></i> Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- ✅ Table View -->
+    <div class="table-container">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Gender</th>
+                        <th>Ward No</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="villagersTable">
+                    <!-- Table data will be loaded here -->
+                    <tr>
+                        <td colspan="8" class="text-center py-4">
+                            <div class="spinner-container">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center p-3 border-top">
+            <div class="text-muted" id="tableInfo">Showing 0 villagers</div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete <strong id="deleteVillagerName">this villager</strong>?</p>
+                <p class="text-muted small">This action cannot be undone. All associated data will be permanently removed.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                    <i class="fas fa-trash me-1"></i>Delete Villager
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Toggle sidebar on mobile
+    document.getElementById('menuToggle').addEventListener('click', function() {
+        document.querySelector('.sidebar').classList.toggle('active');
+    });
+    
+    // Global variables
+    let currentVillagers = [];
+    let villagerToDelete = null;
+    
+    // Get JWT token from cookies
+    function getCookie(name) {
+        const cookieArr = document.cookie.split(";");
+        for (let cookie of cookieArr) {
+            let [key, value] = cookie.trim().split("=");
+            if (key === name) return value;
+        }
+        return null;
+    }
+    
+    // Load villagers data
+    async function loadVillagersData() {
+        try {
+            const token = getCookie("jwt_admin");
+            if (!token) {
+                window.location.href = "/login.html";
+                return;
+            }
+            
+            // Fetch villagers data
+            const res = await fetch("http://localhost:8080/api/admin/villagers/all", {
+                headers: { "Authorization": "Bearer " + token }
+            });
+            
+            if (!res.ok) {
+                throw new Error(`Failed to fetch data: ${res.status}`);
+            }
+            
+            const villagers = await res.json();
+            currentVillagers = villagers;
+            updateStats(villagers);
+            renderTableView(villagers);
+            setupFilters(villagers);
+            
+        } catch (err) {
+            console.error("Error loading villagers data:", err);
+            // Fallback to sample data if API fails
+            loadSampleData();
+        }
+    }
+    
+    // Update statistics
+    function updateStats(villagers) {
+        const total = villagers.length;
+        const active = villagers.filter(v => v.status === 'ACTIVE').length;
+        const male = villagers.filter(v => v.gender === 'MALE').length;
+        const female = villagers.filter(v => v.gender === 'FEMALE').length;
+        
+        document.getElementById('totalVillagers').textContent = total;
+        document.getElementById('activeVillagers').textContent = active;
+        document.getElementById('maleCount').textContent = male;
+        document.getElementById('femaleCount').textContent = female;
+    }
+    
+    // Render table view
+    function renderTableView(villagers) {
+        const table = document.getElementById('villagersTable');
+        const tableInfo = document.getElementById('tableInfo');
+        
+        if (villagers.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center py-5">
+                        <div class="empty-state">
+                            <i class="fas fa-users"></i>
+                            <h5 class="mt-2">No villagers found</h5>
+                            <p class="text-muted">There are no villagers to display at the moment.</p>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            tableInfo.textContent = `Showing 0 villagers`;
+            return;
+        }
+        
+        table.innerHTML = '';
+        
+        villagers.forEach(villager => {
+            const row = document.createElement('tr');
+            const statusClass = getStatusClass(villager.status);
+            const genderIcon = getGenderIcon(villager.gender);
+            if(! (villager.role === 'PANCHAYAT')){
+            row.innerHTML = `
+                <td class="fw-bold">${villager.id || 'N/A'}</td>
+                <td>
+                    <div class="d-flex align-items-center">
+                        <div class="villager-avatar-small bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 0.8rem; font-weight: 600;">
+                            ${getAvatarText(villager)}
+                        </div>
+                        <div>
+                            <div class="fw-medium">${villager.firstName} ${villager.lastName}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>${villager.email || 'Not provided'}</td>
+                <td>${villager.mobileNo || 'Not provided'}</td>
+                <td><i class="fas ${genderIcon} me-1"></i> ${villager.gender || 'Not specified'}</td>
+                <td>${villager.villageWardNo || 'N/A'}</td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-danger btn-sm action-btn" onclick="confirmDelete(${villager.id}, '${villager.firstName} ${villager.lastName}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            `;
+            }
+            table.appendChild(row);
+        });
+        
+        tableInfo.textContent = `Showing ${villagers.length} villagers`;
+    }
+    
+    // Get avatar text (first letters of first and last name)
+    function getAvatarText(villager) {
+        const first = villager.firstName ? villager.firstName.charAt(0).toUpperCase() : '';
+        const last = villager.lastName ? villager.lastName.charAt(0).toUpperCase() : '';
+        return first + last;
+    }
+    
+    // Get status badge class
+    function getStatusClass(status) {
+        switch(status) {
+            case 'ACTIVE': return 'bg-success';
+            case 'INACTIVE': return 'bg-secondary';
+            default: return 'bg-warning text-dark';
+        }
+    }
+    
+    // Get gender icon
+    function getGenderIcon(gender) {
+        switch(gender) {
+            case 'MALE': return 'fa-mars';
+            case 'FEMALE': return 'fa-venus';
+            default: return 'fa-genderless';
+        }
+    }
+    
+    // Setup search and filter functionality
+    function setupFilters(villagers) {
+        const searchInput = document.getElementById('searchInput');
+        const genderFilter = document.getElementById('genderFilter');
+        const statusFilter = document.getElementById('statusFilter');
+        
+        function applyFilters() {
+            let filteredVillagers = [...villagers];
+            
+            // Apply search filter
+            const searchTerm = searchInput.value.toLowerCase();
+            if (searchTerm) {
+                filteredVillagers = filteredVillagers.filter(v => 
+                    (v.firstName && v.firstName.toLowerCase().includes(searchTerm)) ||
+                    (v.lastName && v.lastName.toLowerCase().includes(searchTerm)) ||
+                    (v.email && v.email.toLowerCase().includes(searchTerm)) ||
+                    (v.contact && v.contact.includes(searchTerm)) ||
+                    (v.id && v.id.toString().includes(searchTerm))
+                );
+            }
+            
+            // Apply gender filter
+            const genderValue = genderFilter.value;
+            if (genderValue) {
+                filteredVillagers = filteredVillagers.filter(v => v.gender === genderValue);
+            }
+            
+            // Apply status filter
+            const statusValue = statusFilter.value;
+            if (statusValue) {
+                filteredVillagers = filteredVillagers.filter(v => v.status === statusValue);
+            }
+            
+            renderTableView(filteredVillagers);
+        }
+        
+        searchInput.addEventListener('input', applyFilters);
+        genderFilter.addEventListener('change', applyFilters);
+        statusFilter.addEventListener('change', applyFilters);
+    }
+    
+    // Confirm delete villager
+    function confirmDelete(villagerId, villagerName) {
+        villagerToDelete = villagerId;
+        document.getElementById('deleteVillagerName').textContent = villagerName;
+        const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+        deleteModal.show();
+    }
+    
+    // Delete villager
+    async function deleteVillager() {
+        if (!villagerToDelete) return;
+        
+        try {
+            const token = getCookie("jwt_admin");
+            const response = await fetch(`http://localhost:8080/api/admin/delete/villager/${villagerToDelete}`, {
+                method: "DELETE",
+                headers: { 
+                    "Authorization": "Bearer " + token,
+                    "Content-Type": "application/json"
+                }
+            });
+            
+            if (!response.ok) {
+                throw new Error(`Failed to delete villager: ${response.status}`);
+            }
+            
+            // Close modal
+            const deleteModal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+            deleteModal.hide();
+            
+            // Show success message
+            showAlert('Villager deleted successfully!', 'success');
+            
+            // Refresh data
+            refreshData();
+            
+        } catch (err) {
+            console.error("Error deleting villager:", err);
+            showAlert('Failed to delete villager. Please try again.', 'error');
+        }
+    }
+    
+    // Show alert message
+    function showAlert(message, type) {
+        // Create alert element
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show position-fixed`;
+        alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 1050; min-width: 300px;';
+        alertDiv.innerHTML = `
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'} me-2"></i>
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (alertDiv.parentNode) {
+                alertDiv.remove();
+            }
+        }, 5000);
+    }
+    
+    // View villager details
+    function viewVillager(id) {
+        alert(`View villager with ID: ${id}\nThis would open a detailed view in a real application.`);
+        // In a real app: window.location.href = `/admin/villager-details.html?id=${id}`;
+    }
+    
+    // Load sample data if API fails
+    function loadSampleData() {
+        const sampleData = [
+            { id: 1001, firstName: 'Ramesh', lastName: 'Patil', email: 'ramesh@example.com', contact: '9876543210', gender: 'MALE', villageWardNo: 5, status: 'ACTIVE' },
+            { id: 1002, firstName: 'Sunita', lastName: 'Sharma', email: 'sunita@example.com', contact: '9876543211', gender: 'FEMALE', villageWardNo: 3, status: 'ACTIVE' },
+            { id: 1003, firstName: 'Amit', lastName: 'Kumar', email: 'amit@example.com', contact: '9876543212', gender: 'MALE', villageWardNo: 7, status: 'INACTIVE' },
+            { id: 1004, firstName: 'Priya', lastName: 'Verma', email: 'priya@example.com', contact: '9876543213', gender: 'FEMALE', villageWardNo: 2, status: 'ACTIVE' },
+            { id: 1005, firstName: 'Rajesh', lastName: 'Singh', email: 'rajesh@example.com', contact: '9876543214', gender: 'MALE', villageWardNo: 4, status: 'ACTIVE' }
+        ];
+        
+        currentVillagers = sampleData;
+        updateStats(sampleData);
+        renderTableView(sampleData);
+        setupFilters(sampleData);
+    }
+    
+    // Refresh data
+    function refreshData() {
+        const tableBody = document.getElementById('villagersTable');
+        
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center py-4">
+                    <div class="spinner-container">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </td>
+            </tr>
+        `;
+        
+        // Simulate loading delay
+        setTimeout(() => {
+            loadVillagersData();
+        }, 800);
+    }
+    
+    // Logout function
+    async function logout() {
+        try {
+            const res = await fetch("http://localhost:8080/api/auth/logout", {
+                method: "POST",
+                credentials: "include"
+            });
+            
+            if (!res.ok) throw new Error("Logout failed");
+            
+            document.cookie = "jwt_admin=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            alert("Logout successful");
+            window.location.href = "/login.html";
+        } catch (err) {
+            console.error(err);
+            alert("Error logging out");
+        }
+    }
+    
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set up delete confirmation button
+        document.getElementById('confirmDeleteBtn').addEventListener('click', deleteVillager);
+        
+        // Simulate loading delay for better UX
+        setTimeout(() => {
+            loadVillagersData();
+        }, 800);
+    });
+</script>
+
+</body>
+</html>

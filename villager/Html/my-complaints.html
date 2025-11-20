@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints | GramSeva Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-light: #10b981;
+            --primary-dark: #047857;
+            --secondary: #6b7280;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #0ea5e9;
+            --light: #f8fafc;
+            --dark: #1f2937;
+            --card-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --glow-shadow: 0 0 30px rgba(16, 185, 129, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* ✅ Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ✅ Header */
+        .header-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 2rem 1rem;
+            border-radius: 0 0 25px 25px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,50 1000,100 0,100"/></svg>');
+            background-size: cover;
+        }
+
+        /* ✅ Content Container */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ✅ Back Button */
+        .back-btn {
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-bottom: 1.5rem;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* ✅ Stats Cards */
+        .stats-container {
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ✅ Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        /* ✅ Complaints Table */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+
+        table {
+            margin-bottom: 0;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        thead th {
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid #e5e7eb;
+            background: var(--light);
+        }
+
+        tbody td {
+            padding: 1.25rem 1.5rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* ✅ Status Badges */
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ✅ Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border: none;
+            color: white;
+        }
+
+        .btn-view:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+            color: white;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, var(--warning), #f59e0b);
+            border: none;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(245, 158, 11, 0.3);
+            color: white;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, var(--danger), #ef4444);
+            border: none;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+            color: white;
+        }
+
+        /* ✅ Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--secondary);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+            color: var(--primary-light);
+        }
+
+        /* ✅ Loading State */
+        .loading-state {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        /* ✅ Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        /* ✅ Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* ✅ Responsive */
+        @media (max-width: 768px) {
+            .table-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-sm {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .table-responsive {
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ✅ Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="user-dashboard.html">
+                <i class="fas fa-hands-helping me-2"></i>GramSeva Portal
+            </a>
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                        <div class="bg-light text-primary rounded-circle p-2 me-2">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span id="userName">Villager</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/villager/Html/profile.html"><i class="fas fa-user me-2"></i>My Profile</a></li>
+                        <li><a class="dropdown-item" href="/villager/Html/my-complaints.html"><i class="fas fa-history me-2"></i>My Complaints</a></li>
+                        <li><a class="dropdown-item" href="/villager/Html/user-all-announcements.html"><i class="fas fa-bullhorn me-2"></i>Announcements</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ✅ Header Section -->
+    <div class="header-section">
+        <div class="content-container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold mb-2">
+                        <i class="fa-solid fa-list-check me-2"></i> My Complaints
+                    </h2>
+                    <p class="mb-0 opacity-90">Track and manage all your submitted complaints</p>
+                </div>
+                <div class="text-end">
+                    <div class="badge bg-light text-primary fs-6 p-2 rounded-pill">Citizen Portal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-container mb-5">
+        <a href="/villager/Html/villager-dashboard.html" class="btn back-btn">
+            <i class="fa-solid fa-arrow-left me-2"></i> Back to Dashboard
+        </a>
+
+        <!-- ✅ Stats Cards -->
+        <div class="stats-container">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="stat-card fade-in-up">
+                        <div class="stat-number" id="totalComplaints">0</div>
+                        <div class="stat-label">Total Complaints</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="stat-number" id="pendingComplaints">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="stat-number" id="resolvedComplaints">0</div>
+                        <div class="stat-label">Resolved</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card fade-in-up" style="animation-delay: 0.3s;">
+                        <div class="stat-number" id="rejectedComplaints">0</div>
+                        <div class="stat-label">Rejected</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ✅ Filter Section -->
+        <div class="filter-section fade-in-up" style="animation-delay: 0.4s;">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Search Complaints</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Search by category or description...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Filter by Status</label>
+                    <select class="form-select" id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="PENDING">Pending</option>
+                        <option value="IN_PROGRESS">In Progress</option>
+                        <option value="RESOLVED">Resolved</option>
+                        <option value="REJECTED">Rejected</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Sort By</label>
+                    <select class="form-select" id="sortFilter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="updated">Recently Updated</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-outline-primary w-100" onclick="resetFilters()">
+                        <i class="fas fa-redo me-1"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ✅ Complaints Table -->
+        <div class="table-container fade-in-up" style="animation-delay: 0.5s;">
+            <div class="table-header">
+                <h4 class="mb-0"><i class="fas fa-list me-2"></i>All Your Complaints</h4>
+                <a href="submit-complaint.html" class="btn btn-light">
+                    <i class="fas fa-plus me-2"></i> New Complaint
+                </a>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Submitted Date</th>
+                            <th>Last Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintsTableBody">
+                        <tr>
+                            <td colspan="8" class="text-center py-5">
+                                <div class="loading-state">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-3 text-muted">Loading your complaints...</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <h5 class="mb-3"><i class="fas fa-hands-helping me-2"></i>GramSeva Portal</h5>
+                    <p class="mb-3 opacity-75">Your voice matters. Together we build a better community.</p>
+                    <div class="d-flex justify-content-center gap-3 mb-3">
+                        <a href="#" class="text-white"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-whatsapp fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-telegram fa-lg"></i></a>
+                    </div>
+                    <p class="mb-0 opacity-50">&copy; 2024 GramSeva Portal. Serving our community.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger"><i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this complaint?</p>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-info-circle me-2"></i>
+                        This action cannot be undone. All complaint data will be permanently removed.
+                    </div>
+                    <p class="mb-0"><strong>Complaint ID:</strong> <span id="deleteComplaintId"></span></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmDelete">
+                        <i class="fas fa-trash me-2"></i> Delete Complaint
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE = 'http://localhost:8080/api';
+        const COMPLAINTS_API = `${API_BASE}/villager`;
+
+        // Global variables
+        let allComplaints = [];
+        let currentDeleteId = null;
+
+        // Get JWT token from cookie
+        function getCookie(name) {
+            const cookieArr = document.cookie.split(';');
+            for (let cookie of cookieArr) {
+                let [key, value] = cookie.trim().split('=');
+                if (key === name) return value;
+            }
+            return null;
+        }
+
+        // Format date function
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        function formatDateTime(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Get status badge class and text
+        function getStatusInfo(status) {
+            const statusConfig = {
+                'PENDING': { class: 'bg-warning text-dark', text: 'Pending' },
+                'IN_PROGRESS': { class: 'bg-info text-white', text: 'In Progress' },
+                'RESOLVED': { class: 'bg-success text-white', text: 'Resolved' },
+                'REJECTED': { class: 'bg-danger text-white', text: 'Rejected' }
+            };
+            return statusConfig[status] || { class: 'bg-secondary text-white', text: status };
+        }
+
+        // Fetch user's complaints
+        async function fetchUserComplaints() {
+            const token = getCookie('jwt_villager');
+            
+            if (!token) {
+                showError('Please login to view your complaints.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${COMPLAINTS_API}/my-complains`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch complaints: ${response.status}`);
+                }
+
+                const complaints = await response.json();
+                allComplaints = complaints;
+                updateStats();
+                displayComplaints(allComplaints);
+                
+            } catch (error) {
+                console.error('Error fetching complaints:', error);
+                showEmptyState('Failed to load complaints. Please try again.');
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = allComplaints.length;
+            const pending = allComplaints.filter(c => c.status === 'PENDING').length;
+            const resolved = allComplaints.filter(c => c.status === 'RESOLVED').length;
+            const rejected = allComplaints.filter(c => c.status === 'REJECTED').length;
+
+            document.getElementById('totalComplaints').textContent = total;
+            document.getElementById('pendingComplaints').textContent = pending;
+            document.getElementById('resolvedComplaints').textContent = resolved;
+            document.getElementById('rejectedComplaints').textContent = rejected;
+        }
+
+        // Display complaints in table
+        function displayComplaints(complaints) {
+            const tableBody = document.getElementById('complaintsTableBody');
+            
+            if (!complaints || complaints.length === 0) {
+                showEmptyState('No complaints found. Submit your first complaint to get started!');
+                return;
+            }
+
+            // Apply sorting
+            const sortedComplaints = sortComplaints(complaints);
+
+            let tableHTML = '';
+            
+            sortedComplaints.forEach(complaint => {
+                const statusInfo = getStatusInfo(complaint.status);
+                const description = complaint.description ? 
+                    (complaint.description.length > 60 ? 
+                     complaint.description.substring(0, 60) + '...' : 
+                     complaint.description) : 'No description';
+                
+                tableHTML += `
+                    <tr class="fade-in-up">
+                        <td class="fw-bold">${complaint.id}</td>
+                        <td>
+                            <div class="fw-semibold">${complaint.category}</div>
+                            ${complaint.imageData ? '<small class="text-success"><i class="fas fa-image me-1"></i>Has Image</small>' : ''}
+                        </td>
+                        <td>${description}</td>
+                        <td>${complaint.landMark || 'Not specified'}</td>
+                        <td>
+                            <span class="status-badge ${statusInfo.class}">${statusInfo.text}</span>
+                        </td>
+                        <td>
+                            <div class="text-nowrap">${formatDate(complaint.createdAt)}</div>
+                            <small class="text-muted">${formatDateTime(complaint.createdAt).split(',')[1]}</small>
+                        </td>
+                        <td>
+                            <div class="text-nowrap">${formatDate(complaint.updatedAt || complaint.createdAt)}</div>
+                            <small class="text-muted">${formatDateTime(complaint.updatedAt || complaint.createdAt).split(',')[1]}</small>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+
+                                <button class="btn btn-view btn-sm" onclick="viewComplaintDetails(${complaint.id})">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                ${complaint.status === 'PENDING' ? `
+                                    <button class="btn btn-edit btn-sm" onclick="editComplaint(${complaint.id})">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-delete btn-sm" onclick="confirmDelete(${complaint.id})">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableBody.innerHTML = tableHTML;
+        }
+
+        // Sort complaints based on selected option
+        function sortComplaints(complaints) {
+            const sortBy = document.getElementById('sortFilter').value;
+            
+            switch(sortBy) {
+                case 'newest':
+                    return [...complaints].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                case 'oldest':
+                    return [...complaints].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+                case 'updated':
+                    return [...complaints].sort((a, b) => new Date(b.updatedAt || b.createdAt) - new Date(a.updatedAt || a.createdAt));
+                default:
+                    return complaints;
+            }
+        }
+
+        // Show empty state
+        function showEmptyState(message) {
+            const tableBody = document.getElementById('complaintsTableBody');
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center py-5">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <h4>No Complaints Found</h4>
+                            <p class="text-muted mb-4">${message}</p>
+                            <a href="submit-complaint.html" class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i> Submit Your First Complaint
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }
+
+        // Show error message
+        function showError(message) {
+            // You can implement a toast notification here
+            alert(message);
+        }
+
+        // View complaint details
+        function viewComplaintDetails(id) {
+            window.location.href = `complaint-details.html?id=${id}`;
+        }
+
+        // Edit complaint
+        function editComplaint(id) {
+            window.location.href = `edit-complaint.html?id=${id}`;
+        }
+
+        // Confirm delete
+        function confirmDelete(id) {
+            currentDeleteId = id;
+            document.getElementById('deleteComplaintId').textContent = id;
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+
+        // Delete complaint
+        async function deleteComplaint() {
+            if (!currentDeleteId) return;
+
+            const token = getCookie('jwt_villager');
+            
+            try {
+                const response = await fetch(`${COMPLAINTS_API}/complain/${currentDeleteId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Delete failed');
+                }
+
+                // Close modal and refresh
+                bootstrap.Modal.getInstance(document.getElementById('deleteModal')).hide();
+                showSuccess('Complaint deleted successfully!');
+                fetchUserComplaints();
+                
+            } catch (error) {
+                console.error('Error deleting complaint:', error);
+                showError('Failed to delete complaint. Please try again.');
+            } finally {
+                currentDeleteId = null;
+            }
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            // You can implement a toast notification here
+            alert(message);
+        }
+
+        // Filter complaints
+        function filterComplaints() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            let filtered = allComplaints;
+
+            if (searchTerm) {
+                filtered = filtered.filter(c =>
+                    c.category.toLowerCase().includes(searchTerm) ||
+                    (c.description && c.description.toLowerCase().includes(searchTerm)) ||
+                    (c.landMark && c.landMark.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            if (statusFilter) {
+                filtered = filtered.filter(c => c.status === statusFilter);
+            }
+
+            displayComplaints(filtered);
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('sortFilter').value = 'newest';
+            displayComplaints(allComplaints);
+        }
+
+        // Update user info
+        async function updateUserInfo() {
+            const token = getCookie('jwt_villager');
+            if (!token) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/villager/getUser`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    const userData = await response.json();
+                    const userNameElement = document.getElementById('userName');
+                    if (userNameElement && userData.firstName) {
+                        userNameElement.textContent = userData.firstName + " " +userData.lastName;
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching user profile:', error);
+            }
+        }
+
+        // Logout function
+        function logout() {
+            document.cookie = "jwt=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            window.location.href = 'login.html';
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchUserComplaints();
+            updateUserInfo();
+
+            // Set up event listeners
+            document.getElementById('searchInput').addEventListener('input', filterComplaints);
+            document.getElementById('statusFilter').addEventListener('change', filterComplaints);
+            document.getElementById('sortFilter').addEventListener('change', () => displayComplaints(allComplaints));
+            document.getElementById('confirmDelete').addEventListener('click', deleteComplaint);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

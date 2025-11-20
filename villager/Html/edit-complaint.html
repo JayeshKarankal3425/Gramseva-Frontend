@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Complaint | GramSeva Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-light: #10b981;
+            --primary-dark: #047857;
+            --secondary: #6b7280;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --danger: #dc2626;
+            --info: #2563eb;
+            --light: #f8fafc;
+            --dark: #1f2937;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        /* ✅ HEADER SECTION */
+        .header-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ✅ CONTENT CONTAINER */
+        .content-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ✅ EDIT COMPLAINT CARD */
+        .edit-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1.5rem 2rem;
+            border-bottom: none;
+        }
+
+        .card-header-custom h3 {
+            margin: 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-body-custom {
+            padding: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-text {
+            color: var(--secondary);
+            font-size: 0.875rem;
+        }
+
+        /* ✅ COMPLAINT INFO CARD */
+        .info-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .info-value {
+            color: var(--secondary);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-pending { background: #fef3c7; color: #d97706; }
+        .status-in-progress { background: #dbeafe; color: #2563eb; }
+        .status-resolved { background: #dcfce7; color: #16a34a; }
+        .status-rejected { background: #fee2e2; color: #dc2626; }
+
+        /* ✅ ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: flex-end;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-cancel:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+            color: var(--dark);
+        }
+
+        .btn-secondary-custom {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary-custom:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+            color: var(--dark);
+        }
+
+        /* ✅ FOOTER */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* ✅ TOAST NOTIFICATIONS */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1060;
+        }
+
+        /* ✅ RESPONSIVE */
+        @media (max-width: 768px) {
+            .card-body-custom {
+                padding: 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .info-item {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+        }
+
+        /* ✅ ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* ✅ VALIDATION STYLES */
+        .is-invalid {
+            border-color: var(--danger) !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+        }
+
+        .invalid-feedback {
+            display: none;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875rem;
+            color: var(--danger);
+        }
+
+        .is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+
+        /* ✅ BACK BUTTON */
+        .back-btn {
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-bottom: 1rem;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+        }
+
+        /* ✅ CHARACTER COUNTER */
+        .char-counter {
+            text-align: right;
+            font-size: 0.875rem;
+            color: var(--secondary);
+            margin-top: 0.25rem;
+        }
+
+        .char-counter.warning {
+            color: var(--warning);
+        }
+
+        .char-counter.danger {
+            color: var(--danger);
+        }
+
+        /* ✅ IMAGE UPLOAD STYLES */
+        .image-upload-container {
+            border: 2px dashed #e2e8f0;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .image-upload-container:hover {
+            border-color: var(--primary-light);
+            background: #f0fdf4;
+        }
+
+        .image-upload-container.dragover {
+            border-color: var(--primary);
+            background: #dcfce7;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .image-preview {
+            display: none;
+            margin-top: 1rem;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .current-image {
+            margin-top: 1rem;
+        }
+
+        .current-image img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .remove-image {
+            margin-top: 0.5rem;
+        }
+
+        /* ✅ READ-ONLY CATEGORY */
+        .read-only-category {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ HEADER SECTION -->
+<div class="header-section">
+    <div class="content-container">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="fw-bold mb-1">
+                    <i class="fa-solid fa-pen-to-square me-2"></i> Edit Complaint
+                </h2>
+                <p class="mb-0 opacity-90">Update your complaint details</p>
+            </div>
+            <div class="text-end">
+                <div class="badge bg-light text-primary fs-6 p-2">
+                    <i class="fa-solid fa-user me-1"></i> User Portal
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content-container mb-5">
+    <!-- Back Button -->
+    <a href="my-complaints.html" class="btn btn-secondary back-btn">
+        <i class="fa-solid fa-arrow-left me-1"></i> Back to Complaints
+    </a>
+
+    <!-- Complaint Information Card -->
+    <div class="info-card fade-in">
+        <div class="info-item">
+            <span class="info-label">Complaint ID:</span>
+            <span class="info-value" id="complaintId">Loading...</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Category:</span>
+            <span class="info-value" id="complaintCategory">Loading...</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Submitted On:</span>
+            <span class="info-value" id="submittedDate">Loading...</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Current Status:</span>
+            <span class="info-value">
+                <span class="status-badge" id="statusBadge">Loading...</span>
+            </span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Last Updated:</span>
+            <span class="info-value" id="lastUpdated">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Edit Complaint Form -->
+    <div class="edit-card fade-in">
+        <div class="card-header-custom">
+            <h3><i class="fa-solid fa-edit"></i> Edit Complaint Details</h3>
+        </div>
+        
+        <div class="card-body-custom">
+            <form id="editComplaintForm">
+                <!-- Category (Read-only) -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="fa-solid fa-tag me-1"></i>Category
+                    </label>
+                    <div class="read-only-category" id="categoryDisplay">
+                        Loading...
+                    </div>
+                    <div class="form-text">Category cannot be changed after submission</div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="fa-solid fa-file-lines me-1"></i>Description *
+                    </label>
+                    <textarea class="form-control" id="description" rows="5" 
+                              placeholder="Describe your complaint in detail..." 
+                              required maxlength="1000"></textarea>
+                    <div class="invalid-feedback">Please enter a description (minimum 10 characters)</div>
+                    <div class="char-counter">
+                        <span id="descCounter">0</span>/1000 characters
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="fa-solid fa-location-dot me-1"></i>Location Details
+                    </label>
+                    <input type="text" class="form-control" id="landMark" 
+                           placeholder="Enter landmark or location details" maxlength="200">
+                    <div class="form-text">Help us locate the issue better</div>
+                    <div class="char-counter">
+                        <span id="locationCounter">0</span>/200 characters
+                    </div>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="fa-solid fa-image me-1"></i>Complaint Image
+                    </label>
+                    
+                    <!-- Current Image Display -->
+                    <div class="current-image" id="currentImageContainer" style="display: none;">
+                        <p class="form-text mb-2">Current Image:</p>
+                        <img id="currentImage" src="" alt="Current complaint image" class="preview-image">
+                        <div class="mt-2">
+                            <button type="button" class="btn btn-outline-danger btn-sm remove-image" onclick="removeCurrentImage()">
+                                <i class="fa-solid fa-trash me-1"></i> Remove Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Image Upload Area -->
+                    <div class="image-upload-container" id="imageUploadContainer">
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-cloud-upload-alt"></i>
+                        </div>
+                        <h5>Upload Complaint Image</h5>
+                        <p class="text-muted mb-3">Drag & drop an image or click to browse</p>
+                        <input type="file" id="complaintImage" accept="image/*" class="d-none">
+                        <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('complaintImage').click()">
+                            <i class="fa-solid fa-folder-open me-1"></i> Choose Image
+                        </button>
+                        <div class="form-text mt-2">
+                            Supported formats: JPG, PNG, GIF (Max: 5MB)
+                        </div>
+                        
+                        <!-- Image Preview -->
+                        <div class="image-preview mt-3" id="imagePreview">
+                            <p class="form-text mb-2">New Image Preview:</p>
+                            <img id="previewImage" src="" alt="Image preview" class="preview-image">
+                            <div class="mt-2">
+                                <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeImagePreview()">
+                                    <i class="fa-solid fa-times me-1"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="my-complaints.html" class="btn btn-secondary-custom">
+                        <i class="fa-solid fa-times me-1"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-save" id="saveComplaintBtn">
+                        <i class="fa-solid fa-floppy-disk me-1"></i> Update Complaint
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ FOOTER -->
+<footer>
+    © 2025 GramSeva Portal — Empowering Villages Digitally
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container"></div>
+
+<script>
+    /* ✅ Helper: Extract cookie value */
+    function getCookie(name) {
+        let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+        return match ? match[2] : null;
+    }
+
+    let currentComplaintId = null;
+    let originalComplaintData = {};
+    let selectedImageFile = null;
+    let removeCurrentImageFlag = false;
+
+    /* ✅ Get Complaint ID from URL */
+    function getComplaintIdFromURL() {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get('id');
+    }
+
+    /* ✅ Load Complaint Data */
+    async function loadComplaint() {
+        const token = getCookie("jwt_villager");
+        currentComplaintId = getComplaintIdFromURL();
+
+        if (!token || !currentComplaintId) {
+            showToast('Invalid request', 'danger');
+            window.location.href = 'complaints.html';
+            return;
+        }
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/complain/getComplain/${currentComplaintId}/view`, {
+                headers: { "Authorization": "Bearer " + token }
+            });
+
+            if (!response.ok) {
+                if (response.status === 404) {
+                    showToast('Complaint not found', 'danger');
+                    window.location.href = 'complaints.html';
+                    return;
+                }
+                throw new Error("Failed to load complaint");
+            }
+
+            const complaint = await response.json();
+            originalComplaintData = { ...complaint };
+            populateComplaintForm(complaint);
+
+        } catch (err) {
+            console.error(err);
+            showToast('Error loading complaint', 'danger');
+            window.location.href = 'complaints.html';
+        }
+    }
+
+    /* ✅ Populate Form with Complaint Data */
+    function populateComplaintForm(complaint) {
+        // Basic info
+        document.getElementById('complaintId').textContent = complaint.id;
+        document.getElementById('complaintCategory').textContent = getCategoryText(complaint.category);
+        document.getElementById('submittedDate').textContent = formatDate(complaint.createdAt);
+        document.getElementById('lastUpdated').textContent = formatDate(complaint.updatedAt || complaint.createdAt);
+        
+        // Category display
+        document.getElementById('categoryDisplay').textContent = getCategoryText(complaint.category);
+        
+        // Status badge
+        const statusBadge = document.getElementById('statusBadge');
+        statusBadge.textContent = getStatusText(complaint.status);
+        statusBadge.className = `status-badge ${getStatusClass(complaint.status)}`;
+
+        // Form fields
+        document.getElementById('description').value = complaint.description || '';
+        document.getElementById('landMark').value = complaint.landMark || '';
+
+        // Current image
+        if (complaint.imageUrl) {
+            document.getElementById('currentImage').src = complaint.imageUrl;
+            document.getElementById('currentImageContainer').style.display = 'block';
+        }
+
+        // Update character counters
+        updateCharCounter('description');
+        updateCharCounter('landMark');
+    }
+
+    /* ✅ Category Helper Function */
+    function getCategoryText(category) {
+        const categoryMap = {
+            'WATER_SUPPLY': 'Water Supply',
+            'ELECTRICITY': 'Electricity',
+            'ROAD_MAINTENANCE': 'Road Maintenance',
+            'SANITATION': 'Sanitation',
+            'WASTE_MANAGEMENT': 'Waste Management',
+            'HEALTHCARE': 'Healthcare',
+            'EDUCATION': 'Education',
+            'OTHER': 'Other'
+        };
+        return categoryMap[category] || category;
+    }
+
+    /* ✅ Status Helper Functions */
+    function getStatusText(status) {
+        const statusMap = {
+            'PENDING': 'Pending',
+            'IN_PROGRESS': 'In Progress',
+            'RESOLVED': 'Resolved',
+            'REJECTED': 'Rejected'
+        };
+        return statusMap[status] || status;
+    }
+
+    function getStatusClass(status) {
+        const classMap = {
+            'PENDING': 'status-pending',
+            'IN_PROGRESS': 'status-in-progress',
+            'RESOLVED': 'status-resolved',
+            'REJECTED': 'status-rejected'
+        };
+        return classMap[status] || 'status-pending';
+    }
+
+    /* ✅ Format Date */
+    function formatDate(dateString) {
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    /* ✅ Character Counter */
+    function updateCharCounter(fieldId) {
+        const field = document.getElementById(fieldId);
+        const counter = document.getElementById(fieldId + 'Counter');
+        const maxLength = field.getAttribute('maxlength');
+        
+        if (field && counter) {
+            const currentLength = field.value.length;
+            counter.textContent = currentLength;
+            
+            // Add warning classes
+            counter.parentElement.className = 'char-counter';
+            if (currentLength > maxLength * 0.8) {
+                counter.parentElement.classList.add('warning');
+            }
+            if (currentLength > maxLength * 0.95) {
+                counter.parentElement.classList.add('danger');
+            }
+        }
+    }
+
+    /* ✅ Image Upload Functions */
+    function setupImageUpload() {
+        const imageInput = document.getElementById('complaintImage');
+        const uploadContainer = document.getElementById('imageUploadContainer');
+        
+        // File input change
+        imageInput.addEventListener('change', function(e) {
+            handleImageSelection(e.target.files[0]);
+        });
+        
+        // Drag and drop
+        uploadContainer.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadContainer.classList.add('dragover');
+        });
+        
+        uploadContainer.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            uploadContainer.classList.remove('dragover');
+        });
+        
+        uploadContainer.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadContainer.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleImageSelection(files[0]);
+            }
+        });
+    }
+    
+    function handleImageSelection(file) {
+        if (!file) return;
+        
+        // Validate file type
+        const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+        if (!validTypes.includes(file.type)) {
+            showToast('Please select a valid image file (JPG, PNG, GIF)', 'warning');
+            return;
+        }
+        
+        // Validate file size (5MB)
+        if (file.size > 5 * 1024 * 1024) {
+            showToast('Image size should be less than 5MB', 'warning');
+            return;
+        }
+        
+        selectedImageFile = file;
+        
+        // Show preview
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('previewImage').src = e.target.result;
+            document.getElementById('imagePreview').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+    
+    function removeImagePreview() {
+        selectedImageFile = null;
+        document.getElementById('imagePreview').style.display = 'none';
+        document.getElementById('complaintImage').value = '';
+    }
+    
+    function removeCurrentImage() {
+        removeCurrentImageFlag = true;
+        document.getElementById('currentImageContainer').style.display = 'none';
+        showToast('Current image will be removed on save', 'info');
+    }
+
+    /* ✅ Validate Form */
+    function validateForm() {
+        let isValid = true;
+        clearValidation();
+
+        // Description validation
+        const description = document.getElementById('description');
+        if (!description.value.trim() || description.value.trim().length < 10) {
+            description.classList.add('is-invalid');
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    /* ✅ Clear Validation */
+    function clearValidation() {
+        document.getElementById('description').classList.remove('is-invalid');
+    }
+
+    /* ✅ Save Complaint */
+async function saveComplaint() {
+    if (!validateForm()) {
+        showToast('Please fix the validation errors', 'warning');
+        return;
+    }
+
+    const token = getCookie("jwt_villager");
+    if (!token) {
+        showToast('Session expired', 'danger');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    // Create FormData for file upload
+    const formData = new FormData();
+    formData.append('description', document.getElementById('description').value.trim());
+    formData.append('landMark', document.getElementById('landMark').value.trim());
+    
+    // Add image if selected
+    if (selectedImageFile) {
+        formData.append('image', selectedImageFile);
+    }
+    
+    // Add flag to remove current image - send as string 'true'/'false'
+    formData.append('removeImage', removeCurrentImageFlag.toString());
+
+    // Show loading state
+    const saveBtn = document.getElementById('saveComplaintBtn');
+    const originalText = saveBtn.innerHTML;
+    saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Updating...';
+    saveBtn.disabled = true;
+
+    try {
+        console.log('Sending update request for complaint ID:', currentComplaintId);
+        
+        const response = await fetch(`http://localhost:8080/api/complain/update/${currentComplaintId}`, {
+            method: "PUT",
+            headers: {
+                "Authorization": "Bearer " + token
+                // Don't set Content-Type for FormData
+            },
+            body: formData
+        });
+
+        console.log('Response status:', response.status);
+        
+        // Read response as text first
+        const responseText = await response.text();
+        console.log('Raw response:', responseText);
+
+        if (!response.ok) {
+            let errorMessage = 'Failed to update complaint';
+            
+            // Try to parse error message from response
+            if (responseText) {
+                try {
+                    const errorJson = JSON.parse(responseText);
+                    errorMessage = errorJson.message || errorMessage;
+                } catch {
+                    errorMessage = responseText || errorMessage;
+                }
+            }
+            
+            if (response.status === 403) {
+                errorMessage = 'You are not authorized to edit this complaint';
+            } else if (response.status === 404) {
+                errorMessage = 'Complaint not found';
+            } else if (response.status === 400) {
+                errorMessage = 'Only pending complaints can be edited';
+            }
+            
+            throw new Error(errorMessage);
+        }
+
+        // Parse successful response
+        let result;
+        if (responseText && responseText.trim() !== '') {
+            try {
+                result = JSON.parse(responseText);
+            } catch (parseError) {
+                console.warn('Response is not valid JSON, treating as success');
+                result = { success: true, message: 'Complaint updated successfully' };
+            }
+        } else {
+            result = { success: true, message: 'Complaint updated successfully' };
+        }
+
+        if (result.success) {
+            showToast(result.message || 'Complaint updated successfully!', 'success');
+            
+            // Redirect back to complaints page after a short delay
+            setTimeout(() => {
+                window.location.href = 'my-complaints.html';
+            }, 1500);
+        } else {
+            throw new Error(result.message || 'Failed to update complaint');
+        }
+
+    } catch (err) {
+        console.error('Update error:', err);
+        showToast(err.message || 'Error updating complaint. Please try again.', 'danger');
+    } finally {
+        // Restore button state
+        saveBtn.innerHTML = originalText;
+        saveBtn.disabled = false;
+    }
+}
+
+    /* ✅ Show Toast Notification */
+    function showToast(message, type) {
+        const toastContainer = document.querySelector('.toast-container');
+        const toastId = 'toast-' + Date.now();
+        
+        const toast = document.createElement('div');
+        toast.className = `toast align-items-center text-bg-${type} border-0`;
+        toast.id = toastId;
+        toast.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fa-solid ${
+                        type === 'success' ? 'fa-circle-check' : 
+                        type === 'danger' ? 'fa-circle-xmark' :
+                        type === 'warning' ? 'fa-triangle-exclamation' :
+                        'fa-circle-info'
+                    } me-2"></i>
+                    ${message}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        `;
+        
+        toastContainer.appendChild(toast);
+        const bsToast = new bootstrap.Toast(toast);
+        bsToast.show();
+        
+        // Remove from DOM after hide
+        toast.addEventListener('hidden.bs.toast', () => {
+            toast.remove();
+        });
+    }
+
+    // ✅ Event Listeners
+    document.addEventListener('DOMContentLoaded', function() {
+        loadComplaint();
+        setupImageUpload();
+
+        // Form submission
+        document.getElementById('editComplaintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveComplaint();
+        });
+
+        // Character counters
+        ['description', 'landMark'].forEach(field => {
+            document.getElementById(field).addEventListener('input', function() {
+                updateCharCounter(field);
+            });
+        });
+
+        // Real-time validation
+        document.getElementById('description').addEventListener('blur', function() {
+            if (this.value.trim().length < 10) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

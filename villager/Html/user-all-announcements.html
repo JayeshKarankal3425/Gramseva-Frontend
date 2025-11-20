@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | GramConnect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-light: #10b981;
+            --primary-dark: #047857;
+            --secondary: #6b7280;
+            --success: #16a34a;
+            --warning: #ea580c;
+            --danger: #dc2626;
+            --info: #2563eb;
+            --light: #f8fafc;
+            --dark: #1f2937;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f6f8fa;
+            color: var(--dark);
+        }
+
+        /* ✅ Header */
+        .header-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ✅ Content Container */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ✅ Announcement Cards */
+        .announcement-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .announcement-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1.25rem 1.5rem;
+            position: relative;
+        }
+
+        .card-header h5 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: white;
+        }
+
+        .card-date {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-message {
+            color: var(--dark);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-attachments {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .attachment-badge {
+            background: var(--light);
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.2s ease;
+        }
+
+        .attachment-badge:hover {
+            background: var(--primary-light);
+            color: white;
+            text-decoration: none;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ✅ Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* ✅ Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--secondary);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+
+        /* ✅ Loading Spinner */
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        /* ✅ Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* ✅ Responsive */
+        @media (max-width: 768px) {
+            .announcement-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ✅ Header Section -->
+    <div class="header-section">
+        <div class="content-container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold mb-1">
+                        <i class="fa-solid fa-bullhorn me-2"></i> Announcements
+                    </h2>
+                    <p class="mb-0 opacity-90">Stay updated with latest news and updates</p>
+                </div>
+                <div class="text-end">
+                    <div class="badge bg-light text-primary fs-6 p-2">Public Portal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-container mb-5">
+        <a href="villager-dashboard.html" class="btn btn-secondary back-btn">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+        </a>
+
+        <!-- Filter Section -->
+        <div class="filter-section fade-in">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="mb-2"><i class="fa-solid fa-filter me-2"></i>Filter Announcements</h5>
+                </div>
+                <div class="col-md-6">
+                    <div class="filter-group">
+                        <select class="form-select" id="sortFilter">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                        <input type="text" class="form-control" placeholder="Search announcements..." id="searchFilter">
+                        <button class="btn btn-primary" onclick="applyFilters()">
+                            <i class="fa-solid fa-search me-1"></i> Apply
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="clearFilters()">
+                            <i class="fa-solid fa-refresh me-1"></i> Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Announcements Grid -->
+        <div class="announcement-cards" id="announcementsGrid">
+            <div class="loading-spinner">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading announcements...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "http://localhost:8080/api/announcement";
+        let allAnnouncements = [];
+        let filteredAnnouncements = [];
+
+        // ✅ FUNCTION TO READ TOKEN FROM COOKIE
+        function getCookie(name) {
+            const cookieArr = document.cookie.split(";");
+            for (let cookie of cookieArr) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + "=")) {
+                    return cookie.substring(name.length + 1);
+                }
+            }
+            return null;
+        }
+
+        const token = getCookie("jwt_villager"); // User token
+
+        // Check authentication
+        if (!token) {
+            alert("Unauthorized! Please login again.");
+            window.location.href = "login.html";
+        }
+
+        // ✅ LOAD ALL ANNOUNCEMENTS (WITH JWT)
+        async function loadAnnouncements() {
+            try {
+                const response = await fetch(`${API_BASE}/all`, {
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch announcements");
+                }
+
+                const data = await response.json();
+                allAnnouncements = data;
+                filteredAnnouncements = [...data];
+                displayAnnouncements(filteredAnnouncements);
+                
+            } catch (err) {
+                console.error(err);
+                showEmptyState("Error loading announcements. Please check your connection and try again.");
+            }
+        }
+
+        // ✅ DISPLAY ANNOUNCEMENTS AS CARDS
+        function displayAnnouncements(announcements) {
+            const grid = document.getElementById("announcementsGrid");
+            
+            if (!announcements || announcements.length === 0) {
+                showEmptyState("No announcements found at the moment. Check back later for updates!");
+                return;
+            }
+
+            let html = "";
+            announcements.forEach(announcement => {
+                const date = formatDate(announcement.createdAt);
+                const time = formatTime(announcement.createdAt);
+                
+                html += `
+                    <div class="announcement-card fade-in">
+                        <div class="card-header">
+                            <h5>${announcement.title}</h5>
+                            <div class="card-date">
+                                <i class="fa-solid fa-calendar me-1"></i>${date} at ${time}
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-message">
+                                ${announcement.message || 'No message content available.'}
+                            </div>
+                            
+                            ${(announcement.imageUrl || announcement.pdfUrl) ? `
+                                <div class="card-attachments">
+                                    ${announcement.imageUrl ? `
+                                        <a href="${announcement.imageUrl}" target="_blank" class="attachment-badge">
+                                            <i class="fa-solid fa-image"></i> View Image
+                                        </a>
+                                    ` : ''}
+                                    ${announcement.pdfUrl ? `
+                                        <a href="${announcement.pdfUrl}" target="_blank" class="attachment-badge">
+                                            <i class="fa-solid fa-file-pdf"></i> View PDF
+                                        </a>
+                                    ` : ''}
+                                </div>
+                            ` : ''}
+                            
+                            <div class="card-actions">
+                                <small class="text-muted">
+                                    Announcement ID: ${announcement.id}
+                                </small>
+                                <button class="btn btn-outline-primary btn-sm" onclick="viewAnnouncementDetails(${announcement.id})">
+                                    <i class="fa-solid fa-eye me-1"></i> View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        // ✅ VIEW ANNOUNCEMENT DETAILS
+        function viewAnnouncementDetails(announcementId) {
+            window.location.href = `announcement-details.html?id=${announcementId}`;
+        }
+
+        // ✅ APPLY FILTERS
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchFilter').value.toLowerCase();
+            const sortBy = document.getElementById('sortFilter').value;
+            
+            filteredAnnouncements = allAnnouncements.filter(announcement => {
+                const matchesSearch = announcement.title.toLowerCase().includes(searchTerm) ||
+                                    (announcement.message && announcement.message.toLowerCase().includes(searchTerm));
+                return matchesSearch;
+            });
+
+            // Sort announcements
+            filteredAnnouncements.sort((a, b) => {
+                const dateA = new Date(a.createdAt);
+                const dateB = new Date(b.createdAt);
+                return sortBy === 'newest' ? dateB - dateA : dateA - dateB;
+            });
+
+            displayAnnouncements(filteredAnnouncements);
+        }
+
+        // ✅ CLEAR FILTERS
+        function clearFilters() {
+            document.getElementById('searchFilter').value = '';
+            document.getElementById('sortFilter').value = 'newest';
+            filteredAnnouncements = [...allAnnouncements];
+            displayAnnouncements(filteredAnnouncements);
+        }
+
+        // ✅ SHOW EMPTY STATE
+        function showEmptyState(message) {
+            const grid = document.getElementById("announcementsGrid");
+            grid.innerHTML = `
+                <div class="col-12">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <h4>No Announcements Found</h4>
+                        <p class="mb-3">${message}</p>
+                        <button class="btn btn-primary" onclick="clearFilters()">
+                            <i class="fa-solid fa-refresh me-1"></i> Show All
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ✅ FORMAT DATE
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        // ✅ FORMAT TIME
+        function formatTime(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // ✅ SHOW MESSAGE
+        function showMessage(message, type) {
+            // Create toast notification
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-bg-${type} border-0 position-fixed top-0 end-0 m-3`;
+            toast.style.zIndex = '1060';
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fa-solid ${
+                            type === 'success' ? 'fa-circle-check' : 'fa-circle-info'
+                        } me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            
+            // Remove from DOM after hide
+            toast.addEventListener('hidden.bs.toast', () => {
+                document.body.removeChild(toast);
+            });
+        }
+
+        // ✅ INITIALIZE PAGE
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAnnouncements();
+            
+            // Add event listeners for real-time filtering
+            document.getElementById('searchFilter').addEventListener('input', applyFilters);
+            document.getElementById('sortFilter').addEventListener('change', applyFilters);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
